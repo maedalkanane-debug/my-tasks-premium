@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d16">
+
+  <title>MY TASKS | Premium</title>
+
+  <!-- ملفات التصميم والتطبيق -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <div>
+        <span class="brand">MY TASKS</span>
+        <p>مساحتك لإنجاز أهدافك</p>
+      </div>
+      <div class="avatar">M</div>
+    </header>
+
+    <!-- الترحيب -->
+    <section class="welcome">
+      <span class="eyebrow">مساحة الإنتاجية الخاصة بك</span>
+      <h1>أهلاً بك 👋</h1>
+      <p>كل إنجاز صغير يقربك من هدفك الكبير.</p>
+    </section>
+
+    <!-- الإحصائيات -->
+    <section class="stats">
+      <div class="stat-card">
+        <span>كل المهام</span>
+        <strong id="total">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>المنجزة</span>
+        <strong id="completed">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>المتبقية</span>
+        <strong id="remaining">0</strong>
+      </div>
+    </section>
+
+    <!-- شريط الإنجاز -->
+    <section class="progress-card">
+      <div class="progress-heading">
+        <strong>إنجازك اليومي</strong>
+        <strong id="percentage">0%</strong>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+
+      <p id="progressText">ابدأ بإضافة أول مهمة لك.</p>
+    </section>
+
+    <!-- المهام -->
+    <section class="task-section">
+
+      <div class="section-heading">
+        <h2>مهامي</h2>
+        <button id="openForm">+ إضافة مهمة</button>
+      </div>
+
+      <input
+        id="search"
+        type="search"
+        placeholder="ابحث عن مهمة..."
+      >
+
+      <div class="filters">
+        <button class="filter active" data-filter="all">
+          الكل
+        </button>
+
+        <button class="filter" data-filter="pending">
+          قيد التنفيذ
+        </button>
+
+        <button class="filter" data-filter="done">
+          المنجزة
+        </button>
+      </div>
+
+      <div id="taskList"></div>
+
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+      MY TASKS · PREMIUM EDITION
+    </footer>
+
+  </div>
+
+  <!-- نافذة إضافة وتعديل المهمة -->
+  <div class="modal hidden" id="modal">
+
+    <div class="modal-box">
+
+      <div class="modal-heading">
+        <h2 id="formTitle">مهمة جديدة</h2>
+        <button id="closeForm" class="close">✕</button>
+      </div>
+
+      <label for="taskName">اسم المهمة</label>
+      <input
+        id="taskName"
+        placeholder="اكتب اسم المهمة"
+      >
+
+      <label for="category">التصنيف</label>
+      <select id="category">
+        <option value="عمل">عمل</option>
+        <option value="شخصي">شخصي</option>
+        <option value="دراسة">دراسة</option>
+        <option value="أخرى">أخرى</option>
+      </select>
+
+      <label for="priority">الأولوية</label>
+      <select id="priority">
+        <option value="عادية">عادية</option>
+        <option value="متوسطة">متوسطة</option>
+        <option value="عالية">عالية</option>
+      </select>
+
+      <label for="dueDate">الموعد النهائي</label>
+      <input
+        id="dueDate"
+        type="date"
+      >
+
+      <button id="saveTask" class="save-button">
+        حفظ المهمة
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- تشغيل التطبيق -->
+  <script src="app.js"></script>
+
+  <!-- تجهيز التطبيق للتثبيت PWA -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => {
+            console.log("Service Worker Error:", error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>
